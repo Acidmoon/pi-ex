@@ -26,8 +26,10 @@ pi install git:github.com/<你的用户名>/pi-personal-config
 # 3. 配置 API keys
 # 编辑 ~/.pi/agent/auth.json 添加你的 API keys
 
-# 4. 配置 footer（可选）
-cp ~/.pi/agent/git/github.com/<用户名>/pi-personal-config/config/footer.json ~/.pi/agent/footer.json
+# 4. 复制扩展配置
+PKG="~/.pi/agent/git/github.com/<用户名>/pi-personal-config"
+cp $PKG/config/footer.json ~/.pi/agent/footer.json
+cp -r $PKG/config/extensions/* ~/.pi/agent/extensions/
 ```
 
 ## 包含内容
@@ -61,9 +63,11 @@ cp ~/.pi/agent/git/github.com/<用户名>/pi-personal-config/config/footer.json 
 | `pi-rtk-optimizer` | RTK 令牌优化 |
 | `pi-tool-display` | 工具输出美化 |
 
-## 手动配置项
+## 手动配置
 
-以下配置需要手动添加到 `~/.pi/agent/settings.json`：
+### settings.json
+
+在 `~/.pi/agent/settings.json` 中添加：
 
 ```json
 {
@@ -74,7 +78,21 @@ cp ~/.pi/agent/git/github.com/<用户名>/pi-personal-config/config/footer.json 
 }
 ```
 
-Footer 配置文件位于 `config/footer.json`，安装后复制到 `~/.pi/agent/footer.json`。
+### 扩展配置
+
+`config/extensions/` 下的配置文件是你在旧设备上调优好的设置，复制到对应位置即可生效：
+
+| 配置 | 路径 |
+|------|------|
+| RTK 优化器 | `config/extensions/pi-rtk-optimizer/config.json` |
+| 工具显示 | `config/extensions/pi-tool-display/config.json` |
+| Footer 样式 | `config/footer.json` |
+
+```bash
+PKG=~/.pi/agent/git/github.com/<用户名>/pi-personal-config
+cp $PKG/config/footer.json ~/.pi/agent/footer.json
+cp -r $PKG/config/extensions/* ~/.pi/agent/extensions/
+```
 
 ## 更新
 
