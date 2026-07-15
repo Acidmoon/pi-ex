@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ConceptCard",
+  "type": "object",
+  "required": ["id", "title", "type", "source", "statement", "prerequisites", "examples", "non_examples", "common_mistakes", "exercise_tags", "teacher_review_status"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)*$"},
+    "title": {"type": "string"},
+    "type": {"enum": ["definition", "theorem", "lemma", "proposition", "corollary", "method", "example_pattern", "non_example_pattern", "proof_strategy", "notation", "misconception"]},
+    "source": {"$ref": "#/$defs/source"},
+    "statement": {"type": "string"},
+    "notations": {"type": "array", "items": {"type": "string"}},
+    "prerequisites": {"type": "array", "items": {"type": "string"}},
+    "examples": {"type": "array", "items": {"type": "string"}},
+    "non_examples": {"type": "array", "items": {"type": "string"}},
+    "common_mistakes": {"type": "array", "items": {"type": "string"}},
+    "exercise_tags": {"type": "array", "items": {"type": "string"}},
+    "teacher_review_status": {"enum": ["needs_review", "reviewed", "rejected"]},
+    "ocr_risk": {"enum": ["low", "medium", "high"]}
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": ["file", "page", "section"],
+      "properties": {
+        "file": {"type": "string"},
+        "page": {"type": ["integer", "string"]},
+        "section": {"type": "string"},
+        "original_text": {"type": "string"}
+      }
+    }
+  }
+}

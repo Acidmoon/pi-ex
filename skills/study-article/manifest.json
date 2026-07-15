@@ -1,0 +1,13 @@
+{
+  "name": "study-article",
+  "version": "0.1.0",
+  "category": "Education · Textbook OCR → study notes → learning HTML/PDF",
+  "description": "Take markitdown-ocr structured textbook sections, annotate them with detailed knowledge-point breakdowns, key-point highlighting, formula explanations, and example analyses. Then generate multi-level learning HTML pages (per-section, per-chapter, full-book interconnected) and per-chapter PDFs. Accuracy-first: all annotations must be grounded in the original text, no fabrication.",
+  "homepage": "",
+  "compat": [
+    "claude-code",
+    "codex-cli",
+    "cursor",
+    "opencode"
+  ]
+}

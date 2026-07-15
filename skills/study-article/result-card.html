@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Darwin Skill Result Card</title>
+<style>
+:root {
+  --bg: #faf6f0; --text: #2d2a24; --accent: #d47b4a; --border: #e2dcd2;
+  --card-bg: #ffffff; --score-up: #2d8a4e; --score-down: #c0392b;
+  font-family: 'Georgia', 'Noto Serif SC', serif;
+}
+body { background: var(--bg); display: flex; justify-content: center; padding: 40px; }
+.card {
+  background: var(--card-bg); width: 800px; border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08); padding: 40px;
+  border: 1px solid var(--border);
+}
+.header { text-align: center; border-bottom: 2px solid var(--accent); padding-bottom: 20px; margin-bottom: 24px; }
+.header h1 { font-size: 20px; color: var(--accent); margin: 0; font-weight: 400; letter-spacing: 2px; }
+.header .subtitle { font-size: 13px; color: #999; margin-top: 4px; }
+.score-row { display: flex; justify-content: center; align-items: center; gap: 32px; padding: 20px 0; }
+.score-box { text-align: center; }
+.score-box .label { font-size: 12px; color: #999; text-transform: uppercase; letter-spacing: 1px; }
+.score-box .value { font-size: 48px; font-weight: 700; color: var(--text); line-height: 1.1; }
+.score-box .value.up { color: var(--score-up); }
+.score-box .value.down { color: var(--score-down); }
+.score-arrow { font-size: 32px; color: var(--score-up); }
+.delta-box { text-align: center; }
+.delta-box .value { font-size: 36px; font-weight: 700; color: var(--score-up); }
+.delta-box .label { font-size: 12px; color: #999; }
+
+.skill-name { text-align: center; font-size: 18px; font-weight: 700; margin: 8px 0; }
+.dim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 24px 0; }
+.dim-item { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.dim-label { width: 40px; color: #888; font-weight: 600; }
+.dim-bar { flex: 1; height: 8px; background: #eee; border-radius: 4px; overflow: hidden; }
+.dim-bar .fill { height: 100%; border-radius: 4px; transition: width 0.6s; }
+.dim-bar .fill.before { background: #e8d5c4; }
+.dim-bar .fill.after { background: var(--accent); }
+
+.improvements { margin: 20px 0; }
+.improvements h3 { font-size: 14px; text-transform: uppercase; color: #888; letter-spacing: 1px; margin-bottom: 8px; }
+.improvements li { font-size: 14px; line-height: 1.6; margin-bottom: 6px; color: var(--text); }
+.improvements li strong { color: var(--accent); }
+
+.footer { text-align: center; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 11px; color: #aaa; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <h1>✦ DARWIN SKILL v2.0</h1>
+    <div class="subtitle">autoresearch · optimization result card</div>
+  </div>
+
+  <div class="skill-name">study-article · 教材精读与学习文章生成</div>
+
+  <div class="score-row">
+    <div class="score-box">
+      <div class="label">Baseline</div>
+      <div class="value">64</div>
+    </div>
+    <div class="score-arrow">→</div>
+    <div class="score-box">
+      <div class="label">Optimized</div>
+      <div class="value up">81</div>
+    </div>
+    <div class="delta-box">
+      <div class="label">Improvement</div>
+      <div class="value">+17</div>
+    </div>
+  </div>
+
+  <div class="dim-grid">
+    <div class="dim-item"><span class="dim-label">dim1</span><div class="dim-bar"><div class="fill after" style="width:80%"></div></div></div>
+    <div class="dim-item"><span class="dim-label">dim2</span><div class="dim-bar"><div class="fill after" style="width:90%"></div></div></div>
+    <div class="dim-item"><span class="dim-label">dim3</span><div class="dim-bar"><div class="fill before" style="width:50%"></div><div class="fill after" style="width:80%"></div></div></div>
+    <div class="dim-item"><span class="dim-label">dim4</span><div class="dim-bar"><div class="fill after" style="width:80%"></div></div></div>
+    <div class="dim-item"><span class="dim-label">dim5</span><div class="dim-bar"><div class="fill before" style="width:60%"></div><div class="fill after" style="width:90%"></div></div></div>
+    <div class="dim-item"><span class="dim-label">dim6</span><div class="dim-bar"><div class="fill after" style="width:70%"></div></div></div>
+    <div class="dim-item"><span class="dim-label">dim7</span><div class="dim-bar"><div class="fill after" style="width:90%"></div></div></div>
+    <div class="dim-item"><span class="dim-label">dim8</span><div class="dim-bar"><div class="fill before" style="width:40%"></div><div class="fill after" style="width:63%"></div></div></div>
+    <div class="dim-item"><span class="dim-label">dim9</span><div class="dim-bar"><div class="fill after" style="width:90%"></div></div></div>
+  </div>
+
+  <div class="improvements">
+    <h3>✦ 主要改进</h3>
+    <ol>
+      <li><strong>内容目录（dim5）</strong> — 标注模板新增`内容目录`区块，强制按"预备知识→定义→方法→例题"逻辑重组原文结构，禁止照搬原文顺序</li>
+      <li><strong>格式预查清单（dim5）</strong> — 17项检查清单：公式7项（下标/积分/分数/函数名/LaTeX配对/OCR错误）、表格6项（行列数/对齐/跨页）、KaTeX 4项（空行/单行/tag/行内环境）</li>
+      <li><strong>自测答案强制（dim5）</strong> — 模板更新为每道题必须带`<details>`折叠答案，禁止"由读者自行思考"等空泛回答</li>
+      <li><strong>异常处理表（dim3）</strong> — 标注阶段6行+HTML阶段4行的 if-then 三段式 fallback，覆盖公式报错/表格断裂/KaTeX报错/无答案等场景</li>
+      <li><strong>终审核查（dim6）</strong> — Phase 6新增格式审查板块，独立检查公式修复/表格渲染/答案完整性</li>
+      <li><strong>反例黑名单（dim9）</strong> — 新增4条红灯（目录不整理/公式不预查/表格不预查/自测不给答案）</li>
+    </ol>
+  </div>
+
+  <div class="footer">
+    Train your Skills like you train your models · github.com/alchaincyf/darwin-skill
+  </div>
+</div>
+</body>
+</html>

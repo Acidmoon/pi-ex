@@ -1,0 +1,27 @@
+{
+  "name": "pi-personal-config",
+  "version": "1.0.0",
+  "description": "Personal pi coding agent configuration package - extensions, skills, prompts, and config",
+  "keywords": ["pi-package"],
+  "author": "",
+  "license": "MIT",
+  "pi": {
+    "extensions": ["./extensions"],
+    "skills": ["./skills"],
+    "prompts": ["./prompts"]
+  },
+  "dependencies": {
+    "pi-subagents": "^0.34.0",
+    "pi-powerline-footer": "^0.7.0",
+    "@juicesharp/rpiv-ask-user-question": "^1.20.0",
+    "pi-rtk-optimizer": "^0.9.0",
+    "pi-tool-display": "^0.5.0"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-agent-core": "*",
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*",
+    "typebox": "*"
+  }
+}

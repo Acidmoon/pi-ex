@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Exercise",
+  "type": "object",
+  "required": ["id", "concept_id", "difficulty", "type", "question", "expected_method", "prerequisite_concepts", "common_error_expected", "source", "teacher_review_status"],
+  "properties": {
+    "id": {"type": "string"},
+    "concept_id": {"type": "string"},
+    "difficulty": {"enum": ["A", "B", "C", "D", "E"]},
+    "type": {"enum": ["concept_check", "calculation", "verification", "proof", "counterexample", "synthesis"]},
+    "question": {"type": "string"},
+    "expected_method": {"type": "string"},
+    "prerequisite_concepts": {"type": "array", "items": {"type": "string"}},
+    "common_error_expected": {"type": "array", "items": {"type": "string"}},
+    "source": {"$ref": "#/$defs/source"},
+    "teacher_review_status": {"enum": ["needs_review", "reviewed", "rejected"]}
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": ["concept_id"],
+      "properties": {
+        "concept_id": {"type": "string"},
+        "file": {"type": "string"},
+        "page": {"type": ["integer", "string"]},
+        "section": {"type": "string"}
+      }
+    }
+  }
+}

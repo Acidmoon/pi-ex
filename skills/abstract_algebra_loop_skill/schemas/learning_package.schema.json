@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LearningPackage",
+  "type": "object",
+  "required": ["package_id", "source", "concept_cards", "knowledge_graph_update", "lesson_notes", "worked_examples", "exercises", "solutions", "audit_report"],
+  "properties": {
+    "package_id": {"type": "string"},
+    "source": {"type": "object"},
+    "concept_cards": {"type": "array"},
+    "knowledge_graph_update": {"type": "object"},
+    "lesson_notes": {"type": "string"},
+    "worked_examples": {"type": "array"},
+    "exercises": {"type": "array"},
+    "solutions": {"type": "array"},
+    "audit_report": {"type": "object"}
+  }
+}

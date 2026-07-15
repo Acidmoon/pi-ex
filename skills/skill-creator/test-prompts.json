@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "prompt": "我想创建一个能帮我整理浏览器书签的 skill。我平时用 Chrome，书签越来越多，想分类整理、去重、清理死链，最好能自动按主题归类。",
+    "expected": "输出一个完整的 SKILL.md 草稿，包含 frontmatter、工作流程、测试 prompt 设计建议"
+  },
+  {
+    "id": 2,
+    "prompt": "帮我分析一下我某个 skill 的质量，看看哪里可以改进。skill 的内容是关于自动整理下载文件夹的，但感觉效果不太好，经常不按预期工作。",
+    "expected": "对 skill 进行诊断分析，指出具体问题维度，给出改进建议"
+  },
+  {
+    "id": 3,
+    "prompt": "帮我优化一下我现有 skill 的描述文本，让它更容易被触发。我有个 skill 是用来格式化 Markdown 表格的，目前 description 写的是 'Formats Markdown tables'，触发率很低。",
+    "expected": "生成触发词评估集，运行描述优化流程，输出优化后的 description"
+  }
+]

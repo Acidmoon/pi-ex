@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WorkedExample",
+  "type": "object",
+  "required": ["id", "concept_id", "title", "question", "strategy", "steps", "key_reasoning", "common_errors", "variation", "source"],
+  "properties": {
+    "id": {"type": "string"},
+    "concept_id": {"type": "string"},
+    "title": {"type": "string"},
+    "question": {"type": "string"},
+    "strategy": {"type": "string"},
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["step", "reason"],
+        "properties": {
+          "step": {"type": "string"},
+          "reason": {"type": "string"}
+        }
+      }
+    },
+    "key_reasoning": {"type": "array", "items": {"type": "string"}},
+    "common_errors": {"type": "array", "items": {"type": "string"}},
+    "variation": {"type": "string"},
+    "source": {"$ref": "#/$defs/source"}
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": ["concept_id"],
+      "properties": {
+        "concept_id": {"type": "string"},
+        "file": {"type": "string"},
+        "page": {"type": ["integer", "string"]},
+        "section": {"type": "string"}
+      }
+    }
+  }
+}

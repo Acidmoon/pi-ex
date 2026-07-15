@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StructuredSection",
+  "type": "object",
+  "required": ["document_title", "sections"],
+  "properties": {
+    "document_title": {"type": "string"},
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "source", "blocks"],
+        "properties": {
+          "id": {"type": "string"},
+          "title": {"type": "string"},
+          "source": {"$ref": "#/$defs/source"},
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "type", "title", "text", "source", "ocr_risk"],
+              "properties": {
+                "id": {"type": "string"},
+                "type": {"enum": ["definition", "theorem", "lemma", "proposition", "corollary", "proof", "example", "remark", "exercise", "unknown"]},
+                "title": {"type": "string"},
+                "text": {"type": "string"},
+                "source": {"$ref": "#/$defs/source"},
+                "ocr_risk": {"enum": ["low", "medium", "high"]}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": ["file", "page_start", "page_end"],
+      "properties": {
+        "file": {"type": "string"},
+        "section": {"type": "string"},
+        "page_start": {"type": ["integer", "string"]},
+        "page_end": {"type": ["integer", "string"]},
+        "original_text": {"type": "string"}
+      }
+    }
+  }
+}

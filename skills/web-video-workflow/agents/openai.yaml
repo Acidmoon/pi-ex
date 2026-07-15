@@ -1,0 +1,4 @@
+interface:
+  display_name: "Web Video Workflow"
+  short_description: "Build polished narrated web video presentations"
+  default_prompt: "Use $web-video-workflow to turn this source document into a polished narrated web video presentation."

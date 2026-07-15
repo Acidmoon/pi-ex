@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Solution",
+  "type": "object",
+  "required": ["exercise_id", "solution", "rubric", "total_score", "common_errors", "error_tags", "teacher_review_status"],
+  "properties": {
+    "exercise_id": {"type": "string"},
+    "solution": {"type": "string"},
+    "rubric": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["point", "score"],
+        "properties": {
+          "point": {"type": "string"},
+          "score": {"type": "number", "minimum": 0}
+        }
+      }
+    },
+    "total_score": {"type": "number", "minimum": 0},
+    "common_errors": {"type": "array", "items": {"type": "string"}},
+    "error_tags": {
+      "type": "array",
+      "items": {"enum": ["definition_missing", "notation_confusion", "closure_error", "inverse_error", "normality_confusion", "proof_gap", "theorem_misuse", "computation_error", "overgeneralization", "well_definedness_error", "prerequisite_gap"]}
+    },
+    "teacher_review_status": {"enum": ["needs_review", "reviewed", "rejected"]}
+  }
+}

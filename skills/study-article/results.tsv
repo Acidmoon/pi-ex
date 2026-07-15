@@ -1,0 +1,5 @@
+timestamp	commit	skill	old_score	new_score	status	dimension	note	eval_mode
+2026-06-19T00:00	baseline	study-article	-	64	baseline	-	初始基线评估	dry_run
+2026-06-19T00:30	r1	study-article	64	78	keep	dim5	标注模板增加内容目录+格式预查清单(公式/表格/KaTeX)+自测答案强制+dry_run
+2026-06-19T01:00	r2	study-article	78	80	keep	dim3	增加标注异常处理表(6行)+HTML异常处理表(4行)	dry_run
+2026-06-19T01:15	r3	study-article	80	80	keep	dim9	红灯清单已随dim5优化同步更新	dry_run

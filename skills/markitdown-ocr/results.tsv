@@ -1,0 +1,4 @@
+timestamp	commit	skill	old_score	new_score	status	dimension	note	eval_mode
+2026-06-19T10:00	baseline	markitdown-ocr	-	77.9	baseline	-	初始基线评估（结构60.2 + 实测17.7）	full_test
+2026-06-19T10:30	round1	markitdown-ocr	77.9	87.5	keep	Dim5+Dim8+Dim7	renumber_lists死代码修复、normalize resume路径bug修复、SKILL.md精简+Red Flag表格化+检查点补充	full_test
+2026-06-19T10:45	round2	markitdown-ocr	87.5	91.0	keep	Dim5+Dim7+Dim9	输出产物路径规范：normalize默认禁止无目录写入、merge --clean清理缓存、Output Convention章节、Red Flag补充输出卫生条目	full_test

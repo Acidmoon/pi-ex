@@ -1,0 +1,13 @@
+{
+  "promptInput": {
+    "prefix": "◇"
+  },
+  "segments": {
+    "provider": true,
+    "model": true,
+    "context": true,
+    "project": true,
+    "branch": true,
+    "tokenStats": true
+  }
+}

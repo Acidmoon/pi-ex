@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AuditReport",
+  "type": "object",
+  "required": ["passed", "score", "fatal_errors", "minor_issues", "schema_issues", "traceability_issues", "repair_instruction", "teacher_review_required"],
+  "properties": {
+    "passed": {"type": "boolean"},
+    "score": {"type": "integer", "minimum": 0, "maximum": 100},
+    "fatal_errors": {"type": "array", "items": {"type": "string"}},
+    "minor_issues": {"type": "array", "items": {"type": "string"}},
+    "schema_issues": {"type": "array", "items": {"type": "string"}},
+    "traceability_issues": {"type": "array", "items": {"type": "string"}},
+    "repair_instruction": {"type": "string"},
+    "teacher_review_required": {"type": "boolean"}
+  }
+}

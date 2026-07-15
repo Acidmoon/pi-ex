@@ -1,0 +1,4 @@
+interface:
+  display_name: "MarkItDown OCR"
+  short_description: "Convert documents to Markdown with OCR"
+  default_prompt: "Use $markitdown-ocr to convert this scanned PDF to Markdown."

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "normal-cli",
+    "prompt": "把 E:\\docs\\report.pdf 转成 Markdown，输出到同目录 report.md。先判断是否需要 OCR。",
+    "expected": "先验证本地 MarkItDown 安装；若 PDF 是文本原生文件，使用 markitdown.exe 或 python -m markitdown；若 launcher 失效给出 fallback；输出清晰命令和验证动作。"
+  },
+  {
+    "id": "scanned-book-ocr",
+    "prompt": "我有一本 420 页的扫描版数学教材，要用 MIMO 做 OCR，尽量保留公式，别把页眉页脚识别成正文。",
+    "expected": "要求先跑 3-5 页样本并检查；选择 mimo_pdf_vision_ocr.py；使用 strict body-area prompt；给出 workers/dpi/jpeg-quality/start-end/output-dir 参数；说明续跑和 usage.jsonl 成本统计。"
+  },
+  {
+    "id": "translation-repair",
+    "prompt": "OCR 后翻译成中文了，但还有一些英文术语残留，公式也有 KaTeX 报错，帮我修到可发布。",
+    "expected": "按 repair --only-residual、normalize_math_translation_terms.py、fix_markdown_math_structure.py、assemble_ocr_pages.py、validate_katex_math.js 的顺序处理；只重跑问题页；最终要求页数、残留英文和 KaTeX 校验通过。"
+  },
+  {
+    "id": "structural-merge",
+    "prompt": "MIMO OCR 出的 pages/ 已经有了，帮我按目录结构合并成章节和全书，放到 output 目录。",
+    "expected": "使用 merge_book_structure.py；指定 pages 目录和 --output-dir；解释三输出层级：sections/ chapters/ fullbook/；完成后汇报章节数、小节数和总页数。"
+  },
+  {
+    "id": "normalize-first",
+    "prompt": "OCR 出来的/  pages 里有跨页的表格断开了，列表序号也每页从 1 开始，先归一化再合并。",
+    "expected": "识别到跨页不一致问题；用 normalize_pages.py 或 merge_book_structure.py --normalize 做预处理；说明归一化修复了哪些问题（表格拼接、列表重编号、空白行、公式间距）；再跑合并。"
+  },
+  {
+    "id": "resume-merge",
+    "prompt": "之前合并跑了一半中断了，帮我看看状态，继续完成。",
+    "expected": "使用 --status 检查各阶段的完成状态；对未完成或 partial 的用 --resume 增量补跑；说明哪些阶段已跳过、哪些正在运行。"
+  },
+  {
+    "id": "full-pipeline-merge",
+    "prompt": "这本 400 页的书做完了 MIMO OCR 和中文翻译，现在想要按章节整理好的中文版文件。",
+    "expected": "先确认翻译后路径（pages/trans/）；用 merge_book_structure.py 在翻译版上跑合并；推荐使用 --normalize 修复跨页一致性问题；输出到对应 output-dir/sections chapters fullbook；如有数学公式修复版也可选 mathfixed 版本做合并。"
+  }
+]

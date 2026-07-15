@@ -1,0 +1,29 @@
+- id: group.definition
+  title: 群的定义
+  type: definition
+  source:
+    file: sample_input_section.md
+    page: 12
+    section: "2.1"
+    original_text: "设 G 是一个非空集合，* 是 G 上的一个二元运算...则称 G 关于运算 * 构成一个群。"
+  statement: "设 G 是非空集合，* 是 G 上的二元运算。若满足封闭性、结合律、单位元存在、逆元存在，则称 G 关于 * 构成一个群。"
+  notations:
+    - "(G, *)"
+    - "e"
+    - "a^{-1}"
+  prerequisites:
+    - set
+    - binary_operation
+  examples:
+    - "(Z, +)"
+  non_examples:
+    - "(N, +)，因为正自然数中通常没有加法逆元。"
+  common_mistakes:
+    - "误以为群必须满足交换律。"
+    - "只验证封闭性和结合律，漏掉单位元或逆元。"
+  exercise_tags:
+    - verify_group
+    - find_identity
+    - find_inverse
+  teacher_review_status: needs_review
+  ocr_risk: low

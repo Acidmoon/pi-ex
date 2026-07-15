@@ -1,0 +1,4 @@
+interface:
+  display_name: "Problem Markdown Solver"
+  short_description: "Solve uploaded problems into clean Markdown"
+  default_prompt: "Use $problem-markdown-solver to analyze this uploaded problem and generate a Markdown solution with knowledge points and full derivation."

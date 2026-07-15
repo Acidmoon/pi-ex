@@ -1,0 +1,16 @@
+timestamp	commit	skill	old_score	new_score	status	dimension	note	eval_mode
+2026-05-29T18:00	backup	skill-creator	-	58.0	baseline	-	初始评估	dry_run
+2026-05-29T18:01	edit	skill-creator	58.0	61.0	keep	dim9	添加反模式清单章节	dry_run
+2026-05-29T18:02	edit	skill-creator	61.0	65.8	keep	dim3	添加失败场景fallback表	dry_run
+2026-05-29T18:03	edit	skill-creator	65.8	67.6	keep	dim4	添加5处CHECKPOINT/STOP标记	dry_run
+2026-05-29T18:04	edit	skill-creator	67.6	71.0	keep	dim5	替换6处软化措辞为具体指令	dry_run
+2026-05-29T21:12	test	skill-creator	71.0	73.3	keep	dim8	实测验证：with-skill输出显著优于baseline	full_test
+2026-05-29T21:15	validation	skill-creator	73.3	79.2	keep	all	三方独立盲评均分79.2（A:80.2 B:76.5 C:80.8）	full_test
+2026-05-29T21:20	fix	skill-creator	79.2	-	keep	dim5+dim7+dim2	盲评fix：去AI腔/软化措辞/冗余结尾/加步骤编号	full_test
+2026-05-29T21:30	rewrite	skill-creator	-	-	keep	all	全文中文化重写：汉语思维+中文触发词+中文示例+强制中文输出	full_test
+2026-05-29T22:00	baseline	web-video-presentation	-	58.3	baseline	-	基线评估	dry_run
+2026-05-29T22:01	edit	web-video-presentation	58.3	-	keep	dim3+dim5+dim9	新增：动效反模式8条+骨架模板+代码异常恢复6场景+2.4引用	dry_run
+2026-05-29T22:10	validation	web-video-presentation	58.3	87.7	keep	all	三方独立盲评均分87.7（A:88.6 B:90.0 C:84.5）	full_test
+2026-05-29T22:15	fix	web-video-presentation	87.7	-	keep	dim3	补充基础设施/流程异常恢复表10场景（npm失败/Provider降级/需求变更/并行覆盖）	full_test
+2026-06-12T19:44	backup	markitdown-ocr	-	73.7	baseline	-	基线评估；runtime_warn=0；目标目录非git，已创建SKILL.md.bak.20260612-193950	dry_run
+2026-06-12T19:44	edit	markitdown-ocr	73.7	85.7	keep	dim2+dim3+dim4	新增Route First/Core Workflow/STOP检查点/三段式failure routing/definition of done；新增test-prompts.json	dry_run
