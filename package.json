@@ -1,5 +1,5 @@
 {
-  "name": "pi-personal-config",
+  "name": "pi-ex",
   "version": "1.0.0",
   "description": "Personal pi coding agent configuration package - extensions, skills, prompts, and config",
   "keywords": ["pi-package"],

@@ -1,6 +1,6 @@
 ---
 name: markitdown-ocr
-description: Convert documents, scanned PDFs, and images to Markdown via the local MarkItDown at E:\MarkitDown. Supports OCR (mmx/OpenAI-compatible), cross-page consistency normalization, Chinese translation, KaTeX repair, and structural book merge (pages→sections→chapters→fullbook) with progress-aware resume. Trigger when: OCR/extract PDF/image to Markdown, translate OCR pages, fix broken formulas, merge per-page OCR into a structured book, normalize cross-page artifacts (tables/lists/math), or resume an interrupted OCR pipeline.
+description: "Convert documents, scanned PDFs, and images to Markdown via MarkItDown. Supports OCR, cross-page normalization, Chinese translation, KaTeX repair, and structural book merge."
 ---
 
 # MarkItDown OCR & Book Merge
